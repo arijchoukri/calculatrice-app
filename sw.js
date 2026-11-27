@@ -1,4 +1,4 @@
-const CACHE = "calculatrice-v4";
+const CACHE = "calculatrice-v5";
 const FICHIERS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
@@ -18,5 +18,7 @@ self.addEventListener("activate", function (e) {
 });
 
 self.addEventListener("fetch", function (e) {
-  e.respondWith(caches.match(e.request).then(function (r) { return r || fetch(e.request); }));
+  e.respondWith(
+    fetch(e.request).catch(function () { return caches.match(e.request); })
+  );
 });
